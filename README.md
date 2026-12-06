@@ -26,7 +26,10 @@ On any normal EOA, hardware wallet, or EIP-7702 account, automated MEV sweeper b
 | **Public ECDSA Signer Address** | `0x18869b5827920Dd864F9d206B8d6Ec22fB55E972` *(compromised by design)* |
 | **Public ECDSA Private Key** | `0x53704fc678fbf5298c0bbf293ec986bd8e6eaec9a7dccf334e159f6cf782c22b` *(intentionally public!)* |
 | **PQ Public Key (32B `SLH-DSA-SHA2-128s`)** | *Pending offline air-gapped key generation* |
-| **Mainnet Bounty Vault Address** | *Pending Ethereum Mainnet deployment & 1 ETH funding* |
+| **Mainnet Bounty Vault Address** | *Pending Ethereum Mainnet deployment & 1 ETH seed funding* |
+| **Boost Bounty Address (`PQVaultBountyBoost.sol`)** | *Pending Mainnet deployment — zero-admin ETH forwarder that atomically routes 100% of sent ETH into the double-locked bounty vault & emits `BountyBoosted(contributor, amount, vaultBalance)`* |
+
+**Why a Second "Boost Bounty" Address?** A fixed honeypot only incentivizes immediate disclosure while it holds more ETH than any individual vault. Anyone who wants stronger security incentives can send ETH to `PQVaultBountyBoost` to scale the shared honeypot directly on-chain (zero admin, zero custody, 100% forwarded straight into the Mode 1 bounty vault).
 
 **Rules of Engagement:**
 - **Drain it, keep it:** Any valid Mainnet transaction that extracts the `1 ETH` from the bounty vault without possessing the offline PQ private key wins automatically. No KYC, no forms, no legal threats.
