@@ -23,8 +23,9 @@ On any normal EOA, hardware wallet, or EIP-7702 account, automated MEV sweeper b
 | :--- | :--- |
 | **Prize Pool** | **Entire Mainnet vault balance** (drain the vault, keep all ETH inside) |
 | **Vault Mode** | Mode 1 — Strict Hybrid 2-of-2 (`1 ECDSA + 1 SLH-DSA-SHA2-128s`) |
-| **Public ECDSA Signer Address** | `0x18869b5827920Dd864F9d206B8d6Ec22fB55E972` *(compromised by design)* |
-| **Public ECDSA Private Key** | `0x53704fc678fbf5298c0bbf293ec986bd8e6eaec9a7dccf334e159f6cf782c22b` *(intentionally public!)* |
+| **Public ECDSA Signer Address** | `0xc061C89b3F9726719F02861DeeEFd7712da8D30F` *(compromised by design)* |
+| **Public ECDSA Seed Phrase (12-word BIP-39)** | `robust hotel shock rapid giraffe scrap magic mind play frog wealth salt` *(intentionally public!)* |
+| **Public ECDSA Private Key (`m/44'/60'/0'/0/0`)** | `0x034d2fbbaadffddcd2155d3d0793e3a31becbc519db19507ee65ce8bcfcaf51c` |
 | **PQ Public Key (32B `SLH-DSA-SHA2-128s`)** | *Pending offline air-gapped key generation* |
 | **Mainnet Bounty Vault Address** | *Pending Ethereum Mainnet deployment & funding* |
 | **Boost Bounty Address (`PQVaultBountyBoost.sol`)** | *Pending Mainnet deployment — zero-admin ETH forwarder that atomically routes 100% of sent ETH into the double-locked bounty vault & emits `BountyBoosted(contributor, amount, vaultBalance)`* |
@@ -34,7 +35,7 @@ On any normal EOA, hardware wallet, or EIP-7702 account, automated MEV sweeper b
 **Rules of Engagement:**
 - **Drain it, keep it:** Any valid Mainnet transaction that extracts ETH from the bounty vault without possessing the offline PQ private key wins automatically. No KYC, no forms, no legal threats.
 - **Non-drainable bugs:** If you discover a DoS, gas-griefing, Rust/WASM signer, hardware signer, or specification flaw, please open a GitHub issue or responsible disclosure report.
-- **Warning:** Do **not** send ETH to the public ECDSA EOA (`0x18869b58...`) — sweeper bots monitor published private keys and will instantly sweep funds sent directly to that EOA. Only the vault clone holds the bounty.
+- **Warning:** Do **not** send ETH to the public ECDSA EOA (`0xc061C89b...`) — sweeper bots monitor published seed phrases/private keys and will instantly sweep funds sent directly to that EOA. Only the vault clone holds the bounty.
 
 ## Live Ethereum Sepolia Testnet Deployment (`chainId = 11155111`)
 
