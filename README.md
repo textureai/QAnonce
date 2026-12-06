@@ -1,21 +1,21 @@
-# PQVault — Ethereum L1 Post-Quantum Smart Contract Vault
+# Qanonce — Post-Quantum Ethereum L1 Smart Contract Vault
 
 > ### ⚠️ EXPERIMENTAL & UNAUDITED — REQUEST FOR COMMENTS (RFC) / PUBLIC SECURITY REVIEW
 >
-> **Status:** Experimental Reference Implementation · **Pre-Audit Public Review (RFC)** · **Testnet Only (Sepolia)**
+> **Status:** Experimental Reference Implementation (`PQVault` v1.0) · **Pre-Audit Public Review (RFC)** · **Testnet Only (Sepolia)**
 >
 > **This codebase has NOT been audited by an independent third-party security firm.**
-> Do **not** deploy to Ethereum Mainnet or deposit real funds/assets of value until independent cryptographic, smart-contract, and hardware-wallet audits are complete.
+> Do **not** deposit personal funds or assets of value until independent cryptographic, smart-contract, and hardware-wallet audits are complete.
 >
 > We are publishing the contracts, Yul verifier, formal proofs, Rust/WASM signer, hardware signer, and specification openly for **peer review, adversarial testing, and community feedback**. If you find a vulnerability, edge case, or spec flaw, please open a GitHub issue or responsible disclosure report.
 
 ---
 
-An immutable, admin-free Ethereum L1 smart contract vault secured by **NIST FIPS 205 Pure `SLH-DSA-SHA2-128s`** (SPHINCS+ SHA-256) verified natively in the EVM — no hard fork or protocol upgrade required.
+**Qanonce** (*quantum, for the nonce — post-quantum Ethereum right now*) is an immutable, admin-free Ethereum L1 smart contract vault (`PQVault.sol`) secured by **NIST FIPS 205 Pure `SLH-DSA-SHA2-128s`** (SPHINCS+ SHA-256) verified natively in the EVM — no hard fork or protocol upgrade required.
 
 ## 🏆 1 ETH Live Q-Day Honeypot Bounty (Ethereum Mainnet — Launching)
 
-To stress-test PQVault in the wild before any formal audit or production release, we are locking **1.00 ETH** on Ethereum Mainnet inside a **Mode 1 (Strict Hybrid 2-of-2)** `PQVault` and **publishing its full `secp256k1` ECDSA private key in plaintext** — simulating the day Shor's algorithm breaks elliptic-curve cryptography.
+To stress-test Qanonce in the wild before any formal audit or production release, we are locking **1.00 ETH** on Ethereum Mainnet inside a **Mode 1 (Strict Hybrid 2-of-2)** `PQVault` and **publishing its full `secp256k1` ECDSA private key in plaintext** — simulating the day Shor's algorithm breaks elliptic-curve cryptography.
 
 On any normal EOA, hardware wallet, or EIP-7702 account, automated MEV sweeper bots would drain this key in one block. On PQVault, ECDSA is only half the quorum; the second lock is **NIST FIPS 205 Pure `SLH-DSA-SHA2-128s`** verified natively in Yul.
 
