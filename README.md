@@ -13,6 +13,26 @@
 
 An immutable, admin-free Ethereum L1 smart contract vault secured by **NIST FIPS 205 Pure `SLH-DSA-SHA2-128s`** (SPHINCS+ SHA-256) verified natively in the EVM — no hard fork or protocol upgrade required.
 
+## 🏆 1 ETH Live Q-Day Honeypot Bounty (Ethereum Mainnet — Launching)
+
+To stress-test PQVault in the wild before any formal audit or production release, we are locking **1.00 ETH** on Ethereum Mainnet inside a **Mode 1 (Strict Hybrid 2-of-2)** `PQVault` and **publishing its full `secp256k1` ECDSA private key in plaintext** — simulating the day Shor's algorithm breaks elliptic-curve cryptography.
+
+On any normal EOA, hardware wallet, or EIP-7702 account, automated MEV sweeper bots would drain this key in one block. On PQVault, ECDSA is only half the quorum; the second lock is **NIST FIPS 205 Pure `SLH-DSA-SHA2-128s`** verified natively in Yul.
+
+| Bounty Field | Value |
+| :--- | :--- |
+| **Prize Pool** | **`1.00 ETH`** (Ethereum Mainnet — drain the vault, keep the ETH) |
+| **Vault Mode** | Mode 1 — Strict Hybrid 2-of-2 (`1 ECDSA + 1 SLH-DSA-SHA2-128s`) |
+| **Public ECDSA Signer Address** | `0x18869b5827920Dd864F9d206B8d6Ec22fB55E972` *(compromised by design)* |
+| **Public ECDSA Private Key** | `0x53704fc678fbf5298c0bbf293ec986bd8e6eaec9a7dccf334e159f6cf782c22b` *(intentionally public!)* |
+| **PQ Public Key (32B `SLH-DSA-SHA2-128s`)** | *Pending offline air-gapped key generation* |
+| **Mainnet Bounty Vault Address** | *Pending Ethereum Mainnet deployment & 1 ETH funding* |
+
+**Rules of Engagement:**
+- **Drain it, keep it:** Any valid Mainnet transaction that extracts the `1 ETH` from the bounty vault without possessing the offline PQ private key wins automatically. No KYC, no forms, no legal threats.
+- **Non-drainable bugs:** If you discover a DoS, gas-griefing, Rust/WASM signer, hardware signer, or specification flaw, please open a GitHub issue or responsible disclosure report.
+- **Warning:** Do **not** send ETH to the public ECDSA EOA (`0x18869b58...`) — sweeper bots monitor published private keys and will instantly sweep funds sent directly to that EOA. Only the PQVault clone holds the bounty.
+
 ## Live Ethereum Sepolia Testnet Deployment (`chainId = 11155111`)
 
 Deployed via Arachnid's Deterministic Proxy (`0x4e59b44847b379578588920cA78FbF26c0B4956C`, `salt = 0`):
