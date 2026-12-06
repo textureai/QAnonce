@@ -1,4 +1,4 @@
-# Qanonce — Post-Quantum Ethereum L1 Smart Contract Vault
+# QAnonce — Post-Quantum Ethereum L1 Smart Contract Vault
 
 > ### ⚠️ EXPERIMENTAL & UNAUDITED — REQUEST FOR COMMENTS (RFC) / PUBLIC SECURITY REVIEW
 >
@@ -11,13 +11,13 @@
 
 ---
 
-**Qanonce** (*quantum, for the nonce — post-quantum Ethereum right now*) is an immutable, admin-free Ethereum L1 smart contract vault (`PQVault.sol`) secured by **NIST FIPS 205 Pure `SLH-DSA-SHA2-128s`** (SPHINCS+ SHA-256) verified natively in the EVM — no hard fork or protocol upgrade required.
+**QAnonce** (*quantum, for the nonce — post-quantum Ethereum right now*) is an immutable, admin-free Ethereum L1 smart contract vault (`PQVault.sol`) secured by **NIST FIPS 205 Pure `SLH-DSA-SHA2-128s`** (SPHINCS+ SHA-256) verified natively in the EVM — no hard fork or protocol upgrade required.
 
 ## 🏆 Live Q-Day Honeypot Bounty (Ethereum Mainnet — Launching)
 
-To stress-test Qanonce in the wild before any formal audit or production release, we are locking **ETH on Ethereum Mainnet** inside a **Mode 1 (Strict Hybrid 2-of-2)** `PQVault` and **publishing its full `secp256k1` ECDSA private key in plaintext** — simulating the day Shor's algorithm breaks elliptic-curve cryptography.
+To stress-test QAnonce in the wild before any formal audit or production release, we are locking **ETH on Ethereum Mainnet** inside a **Mode 1 (Strict Hybrid 2-of-2)** `PQVault` and **publishing its full `secp256k1` ECDSA private key in plaintext** — simulating the day Shor's algorithm breaks elliptic-curve cryptography.
 
-On any normal EOA, hardware wallet, or EIP-7702 account, automated MEV sweeper bots would drain this key in one block. On Qanonce, ECDSA is only half the quorum; the second lock is **NIST FIPS 205 Pure `SLH-DSA-SHA2-128s`** verified natively in Yul.
+On any normal EOA, hardware wallet, or EIP-7702 account, automated MEV sweeper bots would drain this key in one block. On QAnonce, ECDSA is only half the quorum; the second lock is **NIST FIPS 205 Pure `SLH-DSA-SHA2-128s`** verified natively in Yul.
 
 | Bounty Field | Value |
 | :--- | :--- |
