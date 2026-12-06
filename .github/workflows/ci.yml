@@ -1,0 +1,46 @@
+name: Verify PQVault Contracts, Proofs & Signer (RFC)
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Setup pinned Rust toolchain
+        uses: dtolnay/rust-toolchain@1.94.1
+        with:
+          targets: wasm32-unknown-unknown
+
+      - name: Test Rust FIPS 205 signer, build WASM & PQ hardware signer
+        working-directory: wasm-signer
+        run: |
+          cargo test --locked --release --features hw-signer
+          cargo build --locked --release --bin pqvault-hw-signer --features hw-signer
+          cargo build --locked --bin pqvault-hw-signer --features unsafe-auto-confirm-test
+          cargo build --locked --target wasm32-unknown-unknown --release
+
+      - name: Setup Foundry & run Solidity tests + invariants
+        uses: foundry-rs/foundry-toolchain@v1
+      - run: forge test
+
+      - name: Setup Node.js & run live Anvil E2E
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - working-directory: app
+        run: |
+          npm ci
+          npm run build
+          npm run test:e2e

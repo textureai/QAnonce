@@ -1,0 +1,56 @@
+[package]
+name = "pqvault-wasm-signer"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[[bin]]
+name = "pqvault-hw-signer"
+path = "src/bin/pqvault_hw_signer.rs"
+required-features = ["hw-signer"]
+
+[features]
+default = []
+hw-signer = [
+    "dep:serde",
+    "dep:serde_json",
+    "dep:hex",
+    "dep:tiny-keccak",
+    "dep:getrandom",
+    "dep:bip39",
+    "dep:unicode-normalization",
+    "dep:libc",
+]
+# Test-only feature: NEVER enabled in release hardware binaries.
+unsafe-auto-confirm-test = ["hw-signer"]
+
+[dependencies]
+sha2 = "0.10"
+hmac = "0.12"
+hkdf = "0.12"
+pbkdf2 = { version = "0.12", default-features = false, features = ["hmac"] }
+zeroize = "1.8"
+
+# Optional native-only dependencies for `pqvault-hw-signer` (excluded from 90 KB WASM build)
+serde = { version = "1.0", features = ["derive"], optional = true }
+serde_json = { version = "1.0", optional = true }
+hex = { version = "0.4", optional = true }
+tiny-keccak = { version = "2.0", features = ["keccak"], optional = true }
+getrandom = { version = "0.2", optional = true }
+bip39 = { version = "2.1", default-features = false, features = ["std", "zeroize"], optional = true }
+unicode-normalization = { version = "0.1", optional = true }
+libc = { version = "0.2", optional = true }
+
+[dev-dependencies]
+serde = { version = "1.0", features = ["derive"] }
+serde_json = { version = "1.0" }
+hex = { version = "0.4" }
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

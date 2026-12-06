@@ -1,0 +1,19 @@
+{
+  "name": "pqvault-app",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "test:audit": "node test-audit-fixes.mjs",
+    "test:e2e": "node test-e2e-anvil.mjs"
+  },
+  "dependencies": {
+    "@scure/bip39": "^1.5.4",
+    "qrcode": "^1.5.4",
+    "viem": "^2.23.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0"
+  }
+}

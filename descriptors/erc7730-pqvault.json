@@ -1,0 +1,174 @@
+{
+  "$schema": "https://github.com/LedgerHQ/clear-signing-erc7730-registry/blob/master/specs/erc7730-v1.schema.json",
+  "context": {
+    "eip712": {
+      "deployments": [
+        { "chainId": 1, "address": "0x0000000000000000000000000000000000000000" }
+      ],
+      "domain": {
+        "name": "PQVault",
+        "version": "1"
+      },
+      "schemas": [
+        {
+          "primaryType": "DirectTransfer",
+          "types": {
+            "EIP712Domain": [
+              { "name": "name", "type": "string" },
+              { "name": "version", "type": "string" },
+              { "name": "chainId", "type": "uint256" },
+              { "name": "verifyingContract", "type": "address" }
+            ],
+            "DirectTransfer": [
+              { "name": "nonce", "type": "uint256" },
+              { "name": "deadline", "type": "uint256" },
+              { "name": "token", "type": "address" },
+              { "name": "recipient", "type": "address" },
+              { "name": "amount", "type": "uint256" },
+              { "name": "feeToken", "type": "address" },
+              { "name": "relayerFee", "type": "uint256" },
+              { "name": "feeRecipient", "type": "address" }
+            ]
+          }
+        },
+        {
+          "primaryType": "DirectExecution",
+          "types": {
+            "EIP712Domain": [
+              { "name": "name", "type": "string" },
+              { "name": "version", "type": "string" },
+              { "name": "chainId", "type": "uint256" },
+              { "name": "verifyingContract", "type": "address" }
+            ],
+            "Call": [
+              { "name": "target", "type": "address" },
+              { "name": "value", "type": "uint256" },
+              { "name": "data", "type": "bytes" }
+            ],
+            "DirectExecution": [
+              { "name": "nonce", "type": "uint256" },
+              { "name": "deadline", "type": "uint256" },
+              { "name": "feeToken", "type": "address" },
+              { "name": "relayerFee", "type": "uint256" },
+              { "name": "feeRecipient", "type": "address" },
+              { "name": "calls", "type": "Call[]" }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "metadata": {
+    "owner": "PQVault",
+    "info": {
+      "legalName": "PQVault Immutable Post-Quantum Smart Contract Vault",
+      "url": "https://pqvault.eth.limo"
+    },
+    "constants": {
+      "nativeEth": "0x0000000000000000000000000000000000000000"
+    }
+  },
+  "display": {
+    "formats": {
+      "DirectTransfer": {
+        "intent": "Withdraw from PQVault",
+        "fields": [
+          {
+            "path": "amount",
+            "label": "Send Amount",
+            "format": "tokenAmount",
+            "params": {
+              "tokenPath": "token",
+              "nativeCurrencyAddress": ["$.metadata.constants.nativeEth"]
+            }
+          },
+          {
+            "path": "recipient",
+            "label": "To Recipient",
+            "format": "addressName",
+            "params": { "types": ["eoa", "wallet", "contract"] }
+          },
+          {
+            "path": "relayerFee",
+            "label": "Relayer Fee",
+            "format": "tokenAmount",
+            "params": {
+              "tokenPath": "feeToken",
+              "nativeCurrencyAddress": ["$.metadata.constants.nativeEth"]
+            }
+          },
+          {
+            "path": "feeRecipient",
+            "label": "Relayer",
+            "format": "addressName",
+            "params": { "types": ["eoa", "contract"] }
+          },
+          {
+            "path": "deadline",
+            "label": "Valid Until",
+            "format": "date",
+            "params": { "encoding": "timestamp" }
+          },
+          {
+            "path": "nonce",
+            "label": "Vault Nonce",
+            "format": "raw"
+          }
+        ]
+      },
+      "DirectExecution": {
+        "intent": "Execute PQVault Batch",
+        "fields": [
+          {
+            "path": "calls.[]",
+            "iteration": "sequential",
+            "fields": [
+              {
+                "path": "target",
+                "label": "Call Target",
+                "format": "addressName",
+                "params": { "types": ["contract", "eoa"] }
+              },
+              {
+                "path": "value",
+                "label": "ETH Value",
+                "format": "amount"
+              },
+              {
+                "path": "data",
+                "label": "Raw Calldata",
+                "format": "raw"
+              }
+            ]
+          },
+          {
+            "path": "relayerFee",
+            "label": "Relayer Fee",
+            "format": "tokenAmount",
+            "params": {
+              "tokenPath": "feeToken",
+              "nativeCurrencyAddress": ["$.metadata.constants.nativeEth"]
+            }
+          },
+          {
+            "path": "feeRecipient",
+            "label": "Relayer",
+            "format": "addressName",
+            "params": { "types": ["eoa", "contract"] }
+          },
+          {
+            "path": "deadline",
+            "label": "Valid Until",
+            "format": "date",
+            "params": { "encoding": "timestamp" }
+          },
+          {
+            "path": "nonce",
+            "label": "Vault Nonce",
+            "format": "raw"
+          }
+        ]
+      }
+    }
+  }
+}
